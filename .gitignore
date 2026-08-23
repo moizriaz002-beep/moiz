@@ -1,2 +1,2 @@
-# dependencies
-vendor
+# database
+data/*.sqlite

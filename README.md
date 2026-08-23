@@ -1,79 +1,70 @@
-# Valentine Website
+# Client Funnel
 
-A valentine website for your bae. <br>
-This project gives you a template to use and edit for your valentine website instead of building one from scratch <br>
+A small, password-protected personal CRM for freelancers. Save each client
+or lead as a card with their chat link (Fiverr, WhatsApp, Instagram, or
+anywhere else), track which funnel stage they're in, and jump straight to
+the conversation with one click instead of hunting through apps.
 
-Edit the *'script.js'* file to customize the message and *'send_mail.php'* file to send an email from your email address.
+## Features
 
-## 
+- **Kanban-style board**: New Lead → Contacted → Active Client → Past Client
+- **One-click "Open Chat"** button per card, opens the saved link in a new tab
+- **Project details** per client: name, description, budget, deadline
+- **Notes** field for conversation history / context
+- **Follow-up dates** — cards are flagged when a follow-up is due or overdue
+- **Search** by client or project name
+- Single password login (no user accounts needed — this is for one person)
+- Data stored in a local SQLite file, no external database server needed
 
-This project is based on [in-all-the-stars](https://github.com/KalDrongo/in-all-the-stars), created by [KalDrongo](https://github.com/KalDrongo). 
+## Setup
 
-*Features added:*
+Requires PHP 8+ with the `pdo_sqlite` extension (bundled with most PHP
+installs).
 
-- background stars blinking
-- cursor change
-- mobile responsiveness
-- send email functionality
-- text glow effect
+1. **Change the password.** The default is `changeme`. Generate a new hash:
 
-## ⚒️ Languages / Library
-- HTML
-- CSS
-- Javascript
-- PHP
-- [PHPMailer](https://github.com/PHPMailer/PHPMailer)
+   ```bash
+   printf '%s' 'your-new-password' | sha256sum
+   ```
 
+   Copy the hex digest (the first field) into `APP_PASSWORD_HASH` in
+   `config.php`.
 
-## 💻 Demo
+2. **Run it locally** with PHP's built-in server:
 
-Check out the demo website: [Valentine-website](https://sojijr.github.io/valentine-website/)
+   ```bash
+   php -S localhost:8000
+   ```
 
-## How to use
-Click [`Use this template`](https://github.com/sojijr/valentine-website/generate) and it will create a new repo not a fork with all the files of this project for you.
+   Then open <http://localhost:8000>.
 
-![image](https://user-images.githubusercontent.com/78784850/198232353-35fa6d2f-5816-4818-9381-a5bf394b146a.png)
+3. **Deploy** by uploading the whole folder to any PHP host (shared hosting,
+   a small VPS, etc.). Make sure the `data/` directory is writable — that's
+   where `funnel.sqlite` (the database) gets created automatically on first
+   run. Nothing else needs configuring.
 
-## Prerequisites to use 👇🏽
-- [Composer](https://getcomposer.org/) - to use
-before installation, please make sure you have it already installed.
+## How to use it
 
-## 🛠️ Installation Steps
+1. Log in with your password.
+2. Click **+ Add Client**, paste in the chat link (e.g. your Fiverr inbox
+   conversation URL, a `wa.me/...` link, or an Instagram DM link), pick the
+   platform and funnel stage, and save.
+3. To reach out again, just click **Open Chat** on their card — it opens the
+   saved conversation directly.
+4. Drag clients along mentally as your relationship progresses: edit the
+   card and move its **Stage** from New Lead → Contacted → Active → Past.
+5. Set a **Follow up on** date and the card will flag itself once that date
+   arrives, so no lead goes cold.
 
-1. After generating a new repo using this template, clone the project, you can use the following command:
+## Notes on the chat links
 
-```bash
-git clone https://github.com/<your-github-username>/valentine-website
-```
+Each platform's "share a link to this exact conversation" works a little
+differently:
 
-2. Move the cloned repository to Xampp/htdocs or wamp64/www <br>
-
-3. Navigate to the project directory
-
-```bash
-cd Xampp/htdocs/valentine-website or wamp64/www/valentine-website
-```
-
-4. Install dependencies with composer install
-
-```bash
-composer install
-```
-
-5. Run the project by entering the URL below on your browser to run it
-
-```bash
-http://localhost/valentine-website/
-```
-
-## 👩🏽‍💻 Contributing
-
-Any contributions you make are greatly appreciated.
-
-## 🛡️ License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏🏽 Support
-
-This project needs a star️ from you. Don't forget to star it✨
+- **Fiverr**: open the conversation in your inbox and copy the URL from
+  your browser's address bar.
+- **WhatsApp**: use a `https://wa.me/<phone number>` link (opens a chat
+  with that number directly). WhatsApp Web doesn't expose per-conversation
+  URLs, so the phone-number link is the reliable option.
+- **Instagram**: open the DM thread in a browser (instagram.com) and copy
+  the URL — mobile app deep links aren't consistent enough to rely on.
